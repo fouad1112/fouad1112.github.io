@@ -34,8 +34,6 @@ html { scroll-behavior: smooth; }
 body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.75; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 
-/* ambient glow removed — trop lourd en repaint */
-
 /* NAV */
 nav {
   position: sticky; top: 0; z-index: 100;
@@ -216,6 +214,8 @@ nav.stuck {
 .p-badge { font-family: var(--mono); font-size: 10px; padding: 4px 12px; border-radius: 100px; background: rgba(78,255,176,0.07); border: 1px solid rgba(78,255,176,0.15); color: var(--accent2); letter-spacing: 0.3px; }
 .pcard h3 { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 10px; letter-spacing: -0.3px; }
 .pcard p { font-size: 14px; color: var(--muted); line-height: 1.75; flex: 1; }
+.pcard p strong { color: var(--text); font-weight: 600; }
+.pcard p code { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,0.05); padding: 1px 6px; border-radius: 3px; color: var(--accent2); }
 .p-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
 .p-tag { font-family: var(--mono); font-size: 11px; padding: 3px 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
 .p-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
@@ -441,6 +441,7 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
 }
 .mlearn::before { content: '→'; color: var(--accent); font-family: var(--mono); position: absolute; left: 0; top: 1px; }
 .mlearn strong { color: var(--text); font-weight: 600; }
+.mlearn code { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; color: var(--accent2); }
 
 /* GitHub link in modal */
 .modal-gh {
@@ -464,172 +465,6 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
 
 @media (max-width: 640px) {
   .modal-head, .modal-body { padding: 24px 20px; }
-}
-
-/* ── MODAL ──────────────────────────────────────────────────────── */
-.pcard { cursor: pointer; }
-.pcard-hint {
-  display: flex; align-items: center; gap: 6px;
-  font-family: var(--mono); font-size: 11px; color: var(--muted);
-  letter-spacing: 0.5px; margin-top: 16px;
-  transition: color 0.2s;
-}
-.pcard:hover .pcard-hint { color: var(--accent); }
-.pcard-hint::before { content: '↗'; font-size: 13px; }
-
-/* backdrop */
-.modal-backdrop {
-  position: fixed; inset: 0; z-index: 500;
-  background: rgba(6,9,18,0.88);
-  backdrop-filter: blur(12px);
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.35s ease;
-  display: flex; align-items: center; justify-content: center;
-  padding: 24px;
-}
-.modal-backdrop.open { opacity: 1; pointer-events: all; }
-
-/* modal box */
-.modal {
-  background: #0f1420;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 16px;
-  width: 100%; max-width: 860px;
-  max-height: 90vh;
-  overflow-y: auto;
-  transform: translateY(32px) scale(0.97);
-  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
-  position: relative;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255,255,255,0.08) transparent;
-}
-.modal-backdrop.open .modal { transform: none; }
-
-/* close btn */
-.modal-close {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 20px 28px 18px;
-  background: rgba(15,20,32,0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-}
-.modal-close-label {
-  font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 1px;
-}
-.modal-close-btn {
-  width: 32px; height: 32px;
-  border: 1px solid var(--border); border-radius: 50%;
-  background: transparent; color: var(--muted);
-  font-size: 16px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: border-color 0.2s, color 0.2s;
-}
-.modal-close-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-/* modal content */
-.modal-body { padding: 36px 40px 44px; }
-
-.modal-header { margin-bottom: 32px; }
-.modal-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.modal-badge { font-family: var(--mono); font-size: 10px; padding: 4px 12px; border-radius: 100px; background: rgba(78,255,176,0.07); border: 1px solid rgba(78,255,176,0.15); color: var(--accent2); }
-.modal-title { font-family: var(--serif); font-size: clamp(26px,3vw,38px); color: var(--text); letter-spacing: -0.5px; margin-bottom: 14px; }
-.modal-title em { font-style: italic; color: var(--accent); }
-.modal-intro { font-size: 15px; color: var(--muted); line-height: 1.85; }
-
-/* modal section */
-.modal-section { margin-top: 36px; }
-.modal-section-title {
-  font-family: var(--mono); font-size: 11px; color: var(--accent);
-  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px;
-  display: flex; align-items: center; gap: 10px;
-}
-.modal-section-title::before { content: '//'; color: var(--muted); }
-
-/* modal terminal (bigger) */
-.modal-term {
-  background: #0d1117;
-  border: 1px solid var(--border);
-  border-radius: 10px; overflow: hidden;
-}
-.modal-term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 18px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); }
-.modal-term-title { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 10px; }
-.modal-term-body { padding: 22px 24px 26px; font-family: var(--mono); font-size: 13px; line-height: 2; }
-.mt-p { color: var(--accent2); }
-.mt-c { color: var(--text); }
-.mt-o { color: var(--muted); padding-left: 18px; display: block; }
-.mt-ok { color: var(--accent2); padding-left: 18px; display: block; }
-.mt-li { color: var(--accent); padding-left: 18px; display: block; }
-.mt-er { color: #f87171; padding-left: 18px; display: block; }
-.mt-cm { color: rgba(255,255,255,0.2); padding-left: 18px; display: block; font-style: italic; }
-.mt-row { display: flex; gap: 10px; }
-.mt-gap { height: 8px; }
-
-/* steps */
-.modal-steps { display: flex; flex-direction: column; gap: 0; }
-.modal-step {
-  display: flex; gap: 20px; padding: 20px 0;
-  border-bottom: 1px solid var(--border);
-}
-.modal-step:last-child { border-bottom: none; }
-.step-num {
-  font-family: var(--mono); font-size: 11px; color: var(--accent);
-  min-width: 28px; margin-top: 3px; flex-shrink: 0;
-}
-.step-body h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
-.step-body p { font-size: 14px; color: var(--muted); line-height: 1.7; }
-.step-body code { font-family: var(--mono); font-size: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; color: var(--accent2); }
-
-/* modal tags */
-.modal-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.modal-tag { font-family: var(--mono); font-size: 11px; padding: 5px 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
-
-/* modal link */
-.modal-link {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 28px;
-  padding: 13px 28px;
-  background: rgba(78,255,176,0.07);
-  border: 1px solid rgba(78,255,176,0.25);
-  border-radius: 6px;
-  font-family: var(--mono); font-size: 13px; color: var(--accent2);
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
-}
-.modal-link:hover { background: var(--accent2); color: #000; box-shadow: 0 0 24px rgba(78,255,176,0.3); }
-
-/* modal UI preview (Kinopio) */
-.modal-ui-preview {
-  border: 1px solid var(--border);
-  border-radius: 10px; overflow: hidden;
-  background: #0d1117;
-}
-.mup-bar {
-  display: flex; align-items: center; gap: 7px;
-  padding: 10px 16px; background: rgba(255,255,255,0.02);
-  border-bottom: 1px solid var(--border);
-}
-.mup-url {
-  flex: 1; margin-left: 10px;
-  font-family: var(--mono); font-size: 11px; color: var(--muted);
-  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
-  border-radius: 4px; padding: 4px 12px;
-}
-
-/* 2-col layout inside modal */
-.modal-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.modal-stat {
-  background: rgba(255,255,255,0.02);
-  border: 1px solid var(--border);
-  border-radius: 8px; padding: 18px 20px;
-}
-.modal-stat-val { font-size: 26px; font-weight: 700; color: var(--text); font-family: var(--mono); margin-bottom: 4px; }
-.modal-stat-val span { font-size: 14px; color: var(--accent); }
-.modal-stat-label { font-size: 13px; color: var(--muted); }
-
-@media (max-width: 640px) {
-  .modal-body { padding: 24px 20px 32px; }
-  .modal-2col { grid-template-columns: 1fr; }
-  .modal-backdrop { padding: 12px; }
 }
 
 /* ─── TIMELINE ───────────────────────────────────────────────────────────── */
@@ -826,7 +661,6 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
   .c-icon { font-size: 18px; }
   .c-label { font-size: 9px; }
   .c-val { font-size: 13px; word-break: break-all; }
-  /* terminal visible on mobile */
 
   footer { flex-direction: column; gap: 8px; text-align: center; padding: 22px 0; }
   .foot-text { font-size: 10px; }
@@ -1219,10 +1053,10 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
     <h2 class="s-title reveal d1">Stack <em>Technique</em></h2>
     <p class="s-sub reveal d2">Les outils et méthodes qui composent mon arsenal.</p>
     <div class="skills-grid">
-      <div class="skill-box reveal"><span class="sk-num">01</span><span class="sk-icon">⚔️</span><h3>Sécurité Offensive</h3><p>Scan de cibles, exploitation de vulnérabilités, cassage de mots de passe et audit de sécurité continu.</p><div class="sk-tags"><span class="sk-tag">Nmap</span><span class="sk-tag">Nessus</span><span class="sk-tag">Metasploit</span><span class="sk-tag">Hashcat</span></div></div>
-      <div class="skill-box reveal d1"><span class="sk-num">02</span><span class="sk-icon">🛡️</span><h3>Sécurité Défensive</h3><p>Analyse de trames, filtrage réseau, durcissement OS, chiffrement et mitigation des attaques.</p><div class="sk-tags"><span class="sk-tag">Wireshark</span><span class="sk-tag">Iptables</span><span class="sk-tag">GPG</span><span class="sk-tag">SSL/TLS</span></div></div>
+      <div class="skill-box reveal"><span class="sk-num">01</span><span class="sk-icon">⚔️</span><h3>Sécurité Offensive</h3><p>Scan de cibles, exploitation de vulnérabilités, simulation d'attaques MITRE ATT&amp;CK et audit continu.</p><div class="sk-tags"><span class="sk-tag">Nmap</span><span class="sk-tag">Nessus</span><span class="sk-tag">Metasploit</span><span class="sk-tag">Atomic Red Team</span></div></div>
+      <div class="skill-box reveal d1"><span class="sk-num">02</span><span class="sk-icon">🛡️</span><h3>Sécurité Défensive</h3><p>Supervision SIEM, télémétrie endpoint, analyse de logs, filtrage réseau et durcissement OS.</p><div class="sk-tags"><span class="sk-tag">Wazuh</span><span class="sk-tag">Sysmon</span><span class="sk-tag">Wireshark</span><span class="sk-tag">Iptables</span><span class="sk-tag">SSL/TLS</span></div></div>
       <div class="skill-box reveal d2"><span class="sk-num">03</span><span class="sk-icon">☁️</span><h3>Systèmes & Cloud AWS</h3><p>Administration serveurs avancée, architecture réseau VLAN/DNS et gestion d'infrastructures Cloud.</p><div class="sk-tags"><span class="sk-tag">Linux</span><span class="sk-tag">Windows AD</span><span class="sk-tag">EC2/S3</span></div></div>
-      <div class="skill-box reveal d1"><span class="sk-num">04</span><span class="sk-icon">📊</span><h3>Supervision & Virtualisation</h3><p>Monitoring temps réel, alerting et orchestration de conteneurs en environnements critiques.</p><div class="sk-tags"><span class="sk-tag">Grafana</span><span class="sk-tag">Prometheus</span><span class="sk-tag">Docker</span><span class="sk-tag">VMware</span></div></div>
+      <div class="skill-box reveal d1"><span class="sk-num">04</span><span class="sk-icon">📊</span><h3>Supervision & Virtualisation</h3><p>Monitoring temps réel, alerting et orchestration de conteneurs en environnements critiques.</p><div class="sk-tags"><span class="sk-tag">Grafana</span><span class="sk-tag">Prometheus</span><span class="sk-tag">Docker</span><span class="sk-tag">VirtualBox</span></div></div>
       <div class="skill-box reveal d2"><span class="sk-num">05</span><span class="sk-icon">⚖️</span><h3>Gouvernance & Risques</h3><p>Stratégies de continuité d'activité, conformité RGPD/ANSSI et résilience des données.</p><div class="sk-tags"><span class="sk-tag">PCA/PRA</span><span class="sk-tag">ANSSI</span><span class="sk-tag">ISO 270xx</span></div></div>
       <div class="skill-box reveal d3"><span class="sk-num">06</span><span class="sk-icon">💻</span><h3>Développement & Scripting</h3><p>Automatisation d'administration et développement d'outils de sécurité internes sur mesure.</p><div class="sk-tags"><span class="sk-tag">Python</span><span class="sk-tag">Bash</span><span class="sk-tag">PowerShell</span><span class="sk-tag">C/C++</span></div></div>
     </div>
@@ -1237,6 +1071,83 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
     <p class="s-sub reveal d2">Ce sur quoi j'ai travaillé — académique et personnel.</p>
 
     <div class="projects-grid">
+
+      <!-- ── 000 Home Lab SOC Wazuh (full width) ────────────────── -->
+      <div class="pcard pcard-wide reveal" data-modal="wazuh">
+        <div class="pcard-vis" style="background:#080c14;">
+          <svg viewBox="0 0 900 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+            <rect width="900" height="190" fill="#080c14"/>
+            <g stroke="rgba(255,255,255,0.025)" stroke-width="1">
+              <line x1="0" y1="48" x2="900" y2="48"/><line x1="0" y1="95" x2="900" y2="95"/><line x1="0" y1="143" x2="900" y2="143"/>
+              <line x1="150" y1="0" x2="150" y2="190"/><line x1="300" y1="0" x2="300" y2="190"/><line x1="450" y1="0" x2="450" y2="190"/><line x1="600" y1="0" x2="600" y2="190"/><line x1="750" y1="0" x2="750" y2="190"/>
+            </g>
+
+            <!-- Header terminal -->
+            <text x="16" y="18" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(78,255,176,0.35)">// home lab soc — simulation mitre att&amp;ck t1136.001 → télémétrie sysmon → alerte wazuh</text>
+
+            <!-- Étape 1 : Atomic Red Team -->
+            <rect x="28" y="52" width="175" height="86" rx="8" fill="rgba(248,113,113,0.07)" stroke="rgba(248,113,113,0.35)" stroke-width="1.5"/>
+            <text x="115" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(248,113,113,0.65)">RED TEAM · ATTAQUE</text>
+            <text x="115" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#f87171">Atomic Red Team</text>
+            <text x="115" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,0.6)">T1136.001 · net user</text>
+            <text x="115" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(248,113,113,0.5)">Création compte local</text>
+
+            <!-- Flèche 1 -->
+            <line x1="208" y1="95" x2="246" y2="95" stroke="rgba(248,113,113,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <polygon points="244,90 254,95 244,100" fill="rgba(248,113,113,0.5)"/>
+
+            <!-- Étape 2 : Windows 10 + Sysmon -->
+            <rect x="256" y="52" width="185" height="86" rx="8" fill="rgba(167,139,250,0.07)" stroke="rgba(167,139,250,0.35)" stroke-width="1.5"/>
+            <text x="348" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(167,139,250,0.65)">ENDPOINT · TÉLÉMÉTRIE</text>
+            <text x="348" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#a78bfa">Windows 10 + Sysmon</text>
+            <text x="348" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,0.6)">Event ID 1 · Processus</text>
+            <text x="348" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(167,139,250,0.5)">Config SwiftOnSecurity</text>
+
+            <!-- Flèche 2 -->
+            <line x1="446" y1="95" x2="484" y2="95" stroke="rgba(232,255,110,0.4)" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <polygon points="482,90 492,95 482,100" fill="rgba(232,255,110,0.5)"/>
+
+            <!-- Étape 3 : Agent Wazuh -->
+            <rect x="494" y="52" width="165" height="86" rx="8" fill="rgba(232,255,110,0.06)" stroke="rgba(232,255,110,0.3)" stroke-width="1.5"/>
+            <text x="576" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(232,255,110,0.6)">COLLECTE · LOGS</text>
+            <text x="576" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600" fill="#e8ff6e">Agent Wazuh</text>
+            <text x="576" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,0.6)">ossec.conf · Canal XML</text>
+            <text x="576" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(232,255,110,0.5)">Réseau Bridged TCP</text>
+
+            <!-- Flèche 3 -->
+            <line x1="664" y1="95" x2="702" y2="95" stroke="rgba(78,255,176,0.45)" stroke-width="1.5"/>
+            <polygon points="700,90 710,95 700,100" fill="#4fffb0"/>
+
+            <!-- Étape 4 : Wazuh SIEM -->
+            <rect x="712" y="52" width="160" height="86" rx="8" fill="rgba(78,255,176,0.08)" stroke="#4fffb0" stroke-width="1.8"/>
+            <text x="792" y="73" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(78,255,176,0.7)">BLUE TEAM · SIEM</text>
+            <text x="792" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="700" fill="#4fffb0">Wazuh Dashboard</text>
+            <text x="792" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="rgba(255,255,255,0.75)">Threat Hunting</text>
+            <text x="792" y="127" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#4fffb0">Alerte détectée ✓</text>
+
+            <!-- Footer -->
+            <line x1="0" y1="164" x2="900" y2="164" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <text x="16" y="180" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(255,255,255,0.25)">VirtualBox · Serveur Linux Wazuh + VM Windows 10 Pro · Agent ID 001 (Active)</text>
+            <text x="720" y="180" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(78,255,176,0.45)">MITRE ATT&amp;CK · T1136.001 ✓</text>
+          </svg>
+        </div>
+        <div class="pcard-body">
+          <div class="p-meta">
+            <span class="p-badge">Blue Team</span>
+            <span class="p-badge">SOC / SIEM</span>
+            <span class="p-badge">MITRE ATT&amp;CK</span>
+          </div>
+          <h3>Home Lab SOC — Détection d'intrusions avec Wazuh &amp; Sysmon</h3>
+          <p>Déploiement complet d'un environnement de surveillance <strong>SIEM/EDR</strong> sous VirtualBox reliant un serveur Linux <strong>Wazuh</strong> à un poste cible <strong>Windows 10</strong>. Instrumentation fine du système via <strong>Sysmon</strong> (configuration <em>SwiftOnSecurity</em>) pour capturer les créations de processus, simulation d'une technique de persistance avec <strong>Atomic Red Team</strong> (<code>T1136.001</code> — création de compte local) et investigation des alertes dans le module <em>Threat Hunting</em>.</p>
+          <div class="p-tags">
+            <span class="p-tag">Wazuh</span><span class="p-tag">Sysmon</span><span class="p-tag">Atomic Red Team</span><span class="p-tag">MITRE ATT&amp;CK</span><span class="p-tag">PowerShell</span><span class="p-tag">Threat Hunting</span><span class="p-tag">VirtualBox</span>
+          </div>
+          <div class="p-footer">
+            <span class="p-gh-muted">Lab personnel — Blue Team · 2026</span>
+            <span class="p-open-hint">Voir les détails</span>
+          </div>
+        </div>
+      </div>
 
       <!-- ── 001 outil-cyber-simple ───────────────────────────────── -->
       <div class="pcard reveal" data-modal="recon">
@@ -1356,7 +1267,7 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
         </div>
       </div>
 
-      <!-- ── 003 Kinopio (full width) ────────────────────────────── -->
+      <!-- ── 003 Kinopio ──────────────────────────────────────────── -->
       <div class="pcard reveal" data-modal="kinopio">
         <div class="pcard-vis">
           <svg viewBox="0 0 540 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%;">
@@ -1466,7 +1377,7 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
             <span class="p-badge">Python</span>
           </div>
           <h3>Log Sentinel — Détecteur d'intrusion SSH</h3>
-          <p>Script Python d'analyse de logs <code style="font-family:var(--mono);font-size:12px;background:rgba(255,255,255,0.05);padding:1px 6px;border-radius:3px;color:var(--accent2)">auth.log</code> pour détecter les comportements suspects : brute-force SSH, tentatives root, connexions anormales. Calcule un score de menace par IP et génère un rapport avec les commandes <code style="font-family:var(--mono);font-size:12px;background:rgba(255,255,255,0.05);padding:1px 6px;border-radius:3px;color:var(--accent2)">iptables</code> de blocage.</p>
+          <p>Script Python d'analyse de logs <code>auth.log</code> pour détecter les comportements suspects : brute-force SSH, tentatives root, connexions anormales. Calcule un score de menace par IP et génère un rapport avec les commandes <code>iptables</code> de blocage.</p>
           <div class="p-tags">
             <span class="p-tag">Python</span><span class="p-tag">Regex</span><span class="p-tag">auth.log</span><span class="p-tag">SSH</span><span class="p-tag">Score menace</span><span class="p-tag">iptables</span>
           </div>
@@ -1643,6 +1554,141 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
   </footer>
 </div>
 
+<!-- MODAL 000 — Home Lab SOC Wazuh -->
+<div class="modal-overlay" id="modal-wazuh">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <div class="modal-badges">
+          <span class="p-badge">Blue Team</span>
+          <span class="p-badge">SOC / SIEM</span>
+          <span class="p-badge">MITRE ATT&amp;CK</span>
+        </div>
+        <div class="modal-title">Home Lab SOC —<br>Détection Wazuh &amp; Sysmon</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('wazuh')">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <!-- Terminal de démonstration attaque + détection -->
+      <div style="background:#0d1117;border-radius:8px;overflow:hidden;border:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:6px;padding:10px 16px;background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border);">
+          <div style="width:10px;height:10px;border-radius:50%;background:#ff5f57"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:#ffbd2e"></div>
+          <div style="width:10px;height:10px;border-radius:50%;background:#28c840"></div>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:8px">PowerShell (Admin) → Wazuh Threat Hunting</span>
+        </div>
+        <div style="padding:18px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.85;">
+          <div><span style="color:var(--accent2)">PS C:\&gt;</span> <span style="color:var(--text)">Invoke-AtomicTest T1136.001 -TestNumbers 1</span></div>
+          <div style="color:var(--muted)">Executing test: T1136.001-1 Create a new user in a command prompt</div>
+          <div style="color:var(--accent)">La commande s'est terminée correctement. (net user NewLocalUser /add)</div>
+          <div style="height:8px;"></div>
+          <div style="color:rgba(255,255,255,0.25);font-style:italic;">// Télémetrie remontée côté serveur Wazuh (agent: Windows-Victime)</div>
+          <div style="color:#f87171">[ALERTE] rule.description: "Sysmon - Event 1: Process creation (net.exe)"</div>
+          <div style="color:var(--accent2)">[MITRE]  technique: T1136.001 (Create Account: Local Account) ✓</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="msec-label">Contexte</div>
+        <p class="modal-context">
+          Après avoir développé <strong>Log Sentinel</strong> en Python pour analyser manuellement des logs SSH, j'ai voulu comprendre comment fonctionne un véritable environnement <strong>SOC</strong> de bout en bout. J'ai monté un laboratoire complet combinant collecte centralisée (<strong>Wazuh</strong>), télémétrie système avancée (<strong>Sysmon</strong>) et simulation d'attaque réelle (<strong>Atomic Red Team</strong>) pour observer concrètement comment une technique MITRE ATT&amp;CK est générée, transmise puis détectée.
+        </p>
+      </div>
+
+      <div>
+        <div class="msec-label">Architecture &amp; Étapes réalisées</div>
+        <div class="modal-steps">
+          <div class="mstep">
+            <span class="mstep-num">01</span>
+            <div class="mstep-body">
+              <h4>Déploiement de l'infrastructure VirtualBox</h4>
+              <p>Installation d'une VM serveur Linux <strong>Wazuh</strong> (OVA) et d'une VM cible <strong>Windows 10 Pro</strong> configurées en réseau <em>Accès par pont (Bridged)</em> pour communiquer directement sur le réseau local. Enrôlement de l'agent Wazuh (<code>Windows-Victime</code>, ID <code>001</code>).</p>
+            </div>
+          </div>
+          <div class="mstep">
+            <span class="mstep-num">02</span>
+            <div class="mstep-body">
+              <h4>Instrumentation Sysmon &amp; Filtrage SwiftOnSecurity</h4>
+              <p>Installation de <code>Sysmon64.exe</code> avec la configuration de référence <em>SwiftOnSecurity</em> afin de capturer les créations de processus (<code>Event ID 1</code>) et de fichiers (<code>Event ID 11</code>) sans saturer les logs. Liaison du canal <code>Microsoft-Windows-Sysmon/Operational</code> dans le fichier <code>ossec.conf</code> de l'agent.</p>
+            </div>
+          </div>
+          <div class="mstep">
+            <span class="mstep-num">03</span>
+            <div class="mstep-body">
+              <h4>Simulation d'attaque — MITRE ATT&amp;CK T1136.001</h4>
+              <p>Utilisation d'<strong>Atomic Red Team</strong> pour simuler une technique de persistance classique : la création d'un compte utilisateur local caché (<code>NewLocalUser</code>) via l'outil légitime Windows <code>net.exe</code> (<em>Living-off-the-Land</em>), suivie d'un nettoyage propre avec l'option <code>-Cleanup</code>.</p>
+            </div>
+          </div>
+          <div class="mstep">
+            <span class="mstep-num">04</span>
+            <div class="mstep-body">
+              <h4>Investigation SOC dans Wazuh (Threat Hunting)</h4>
+              <p>Analyse des événements remontés dans le dashboard Wazuh : inspection des champs critiques <code>agent.name</code>, <code>rule.description</code>, <code>rule.mitre.id</code> et <code>data.win.eventdata.commandLine</code> pour reconstituer la chaîne d'exécution exacte de l'attaquant.</p>
+            </div>
+          </div>
+          <div class="mstep">
+            <span class="mstep-num">05</span>
+            <div class="mstep-body">
+              <h4>Résolution de blocages techniques</h4>
+              <p>Contournement de l'échec du téléchargement automatique des scénarios Atomic Red Team (<code>Found 0 atomic tests</code>) via récupération manuelle de l'archive GitHub en PowerShell (<code>Invoke-WebRequest</code> / <code>Expand-Archive</code>), et ajustement des requêtes DQL dans Wazuh pour isoler les règles Sysmon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="msec-label">Extrait — Télémétrie JSON interceptée</div>
+        <div class="mcode">
+          <div class="mcode-bar">
+            <div class="mcode-dot r"></div><div class="mcode-dot y"></div><div class="mcode-dot g"></div>
+            <span class="mcode-title">wazuh-alerts · sysmon_eid1_detection</span>
+          </div>
+          <div class="mcode-body">
+            <span class="mc-nm">{</span><br>
+            &nbsp;&nbsp;<span class="mc-st">"agent"</span>: { <span class="mc-st">"id"</span>: <span class="mc-st">"001"</span>, <span class="mc-st">"name"</span>: <span class="mc-ok">"Windows-Victime"</span> },<br>
+            &nbsp;&nbsp;<span class="mc-st">"rule"</span>: {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="mc-st">"description"</span>: <span class="mc-fn">"Sysmon - Event 1: Process creation"</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="mc-st">"groups"</span>: [<span class="mc-st">"sysmon"</span>, <span class="mc-st">"sysmon_eid1_detection"</span>, <span class="mc-st">"windows"</span>],<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="mc-st">"mitre"</span>: { <span class="mc-st">"id"</span>: [<span class="mc-er">"T1136.001"</span>], <span class="mc-st">"tactic"</span>: [<span class="mc-st">"Persistence"</span>] }<br>
+            &nbsp;&nbsp;},<br>
+            &nbsp;&nbsp;<span class="mc-st">"data"</span>: { <span class="mc-st">"win"</span>: { <span class="mc-st">"eventdata"</span>: {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="mc-st">"image"</span>: <span class="mc-st">"C:\\Windows\\System32\\net1.exe"</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="mc-st">"commandLine"</span>: <span class="mc-ok">"net1 user NewLocalUser /add"</span>,<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="mc-st">"parentImage"</span>: <span class="mc-st">"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"</span><br>
+            &nbsp;&nbsp;}}}<br>
+            <span class="mc-nm">}</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="msec-label">Ce que j'ai appris</div>
+        <div class="modal-learnings">
+          <div class="mlearn">Comprendre l'architecture complète d'un <strong>SIEM</strong> : collecte sur l'endpoint, transport sécurisé des logs, décodage et déclenchement de règles.</div>
+          <div class="mlearn">Voir pourquoi <strong>Sysmon</strong> est indispensable sous Windows : les journaux natifs ne suffisent pas à tracer finement les arbres de processus (<code>parentImage</code> → <code>commandLine</code>).</div>
+          <div class="mlearn">Manipuler le framework <strong>MITRE ATT&amp;CK</strong> en conditions réelles en reliant une action offensive (<code>T1136.001</code>) à sa signature défensive.</div>
+          <div class="mlearn">Diagnostiquer des erreurs de déploiement (protocoles TLS, politiques d'exécution PowerShell, filtres DQL) avec méthode.</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="msec-label">Outils utilisés</div>
+        <div class="modal-stack">
+          <div class="mstack-item"><span class="si">🛡️</span> Wazuh SIEM</div>
+          <div class="mstack-item"><span class="si">👁️</span> Sysmon</div>
+          <div class="mstack-item"><span class="si">⚔️</span> Atomic Red Team</div>
+          <div class="mstack-item"><span class="si">🎯</span> MITRE ATT&amp;CK</div>
+          <div class="mstack-item"><span class="si">🪟</span> Windows 10 / PowerShell</div>
+          <div class="mstack-item"><span class="si">📦</span> VirtualBox</div>
+        </div>
+      </div>
+
+      <div class="modal-gh-muted">🧪 Home Lab personnel — Blue Team · 2026</div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL 004 — Log Sentinel -->
 <div class="modal-overlay" id="modal-sentinel">
   <div class="modal">
@@ -1796,8 +1842,6 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; display: flex; al
     </div>
   </div>
 </div>
-
-
 
 <!-- MODAL 001 — Outil Cyber Recon -->
 <div class="modal-overlay" id="modal-recon">
@@ -2333,7 +2377,6 @@ setTimeout(() => {
 }, 300);
 
 // ── MODALS ────────────────────────────────────────────────────────────────────
-// ── COMPTEURS ANIMÉS ─────────────────────────────────────────────────────────
 function animateCounter(el) {
   const target = parseInt(el.dataset.count);
   const duration = target > 100 ? 1800 : 800;
@@ -2355,13 +2398,11 @@ function toggleMenu() {
   document.body.style.overflow = open ? '' : 'hidden';
 }
 
-
 function openModal(id) {
   const overlay = document.getElementById('modal-' + id);
   if (!overlay) return;
   overlay.classList.add('open');
   document.body.style.overflow = 'hidden';
-  // scroll modal to top
   overlay.querySelector('.modal').scrollTop = 0;
 }
 function closeModal(id) {
@@ -2374,7 +2415,6 @@ function closeModal(id) {
 // Click on cards
 document.querySelectorAll('.pcard[data-modal]').forEach(card => {
   card.addEventListener('click', (e) => {
-    // don't open modal if clicking a link inside
     if (e.target.closest('a')) return;
     openModal(card.dataset.modal);
   });
